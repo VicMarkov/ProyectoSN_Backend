@@ -5,6 +5,7 @@ instrumentos musicales y equipos de sonido, Viña del Mar), curso
 **DSY1104 - Desarrollo FullStack II**, Duoc UC.
 
 - Integrante: **Vicente Markov** (equipo de un integrante).
+- ERS actualizado: `ERS_Sonido_Vivo_v1.3.docx`.
 - Repositorio del frontend: <https://github.com/VicMarkov/ProyectoSN>
 - Swagger UI local: <http://localhost:3000/api/docs>
 - Despliegue actual: <http://52.205.148.200>

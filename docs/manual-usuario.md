@@ -81,3 +81,18 @@ Capturas sugeridas:
 - Si el login falla, verificar que el frontend use `/api` y limpiar caché.
 - Si una página admin queda en blanco, revisar la consola del navegador.
 - Si el backend no responde, verificar `sudo systemctl status sonido-vivo` y `sudo nginx -t`.
+
+
+## 7. Capturas adicionales
+
+Las capturas `Screenshot_17.png` a `Screenshot_25.png` se agregan como evidencia complementaria. Ajusta las descripciones segun corresponda:
+
+![Captura adicional 17](../../capturas/Screenshot_17.png)
+![Captura adicional 18](../../capturas/Screenshot_18.png)
+![Captura adicional 19](../../capturas/Screenshot_19.png)
+![Captura adicional 20](../../capturas/Screenshot_20.png)
+![Captura adicional 21](../../capturas/Screenshot_21.png)
+![Captura adicional 22](../../capturas/Screenshot_22.png)
+![Captura adicional 23](../../capturas/Screenshot_23.png)
+![Captura adicional 24](../../capturas/Screenshot_24.png)
+![Captura adicional 25](../../capturas/Screenshot_25.png)

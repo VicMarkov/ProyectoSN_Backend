@@ -153,6 +153,7 @@ Archivos guardados en `backend/docs/evidencias/`:
 Capturas manuales en `capturas/`:
 
 - `Screenshot_1.png` a `Screenshot_16.png`
+- `Screenshot_17.png` a `Screenshot_25.png` (evidencia complementaria)
 
 ## 8. Pendientes
 
