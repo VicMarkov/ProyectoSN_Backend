@@ -775,8 +775,8 @@ paths:
   /api/contacto:
     post:
       tags: [contacto]
-      summary: Enviar un mensaje desde la pagina de contacto
-      x-estado: pendiente
+      summary: Registrar una consulta de contacto
+      x-estado: implementado
       requestBody:
         required: true
         content:
@@ -789,6 +789,7 @@ paths:
                   type: string
                 email:
                   type: string
+                  format: email
                 telefono:
                   type: string
                 tipoConsulta:
@@ -798,7 +799,20 @@ paths:
                   type: string
       responses:
         '201':
-          description: Mensaje registrado (a implementar)
+          description: Consulta registrada
+        '400':
+          description: Datos invalidos
+    get:
+      tags: [contacto]
+      summary: Listar consultas de contacto (Administrador)
+      x-estado: implementado
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Consultas registradas
+        '403':
+          description: Sin permisos
 components:
   securitySchemes:
     bearerAuth:

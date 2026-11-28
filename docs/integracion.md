@@ -84,6 +84,11 @@ Restricciones relevantes:
 
 - `GET /api/health`
 
+### Contacto
+
+- `POST /api/contacto`
+- `GET /api/contacto`
+
 ## 4. Integración frontend
 
 Servicios:
@@ -158,7 +163,6 @@ Capturas manuales en `capturas/`:
 ## 8. Pendientes
 
 - Carrito persistente en backend.
-- Endpoint y formulario de contacto.
 - HTTPS.
 - Refresh/revocación de tokens.
 - Pruebas automatizadas para páginas admin.

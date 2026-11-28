@@ -34,8 +34,8 @@ pedidos.
 | Documentación | OpenAPI 3.0 + Swagger UI, guía de inicialización y evidencias de pruebas |
 | Despliegue | Express en EC2, PostgreSQL en RDS y frontend servido con nginx |
 
-**Pendientes de implementar:** carrito persistente en backend, mensajes de
-contacto y refresh/revocación de tokens. El contrato de esos recursos está
+**Pendientes de implementar:** carrito persistente en backend y
+refresh/revocación de tokens. El contrato de esos recursos está
 especificado en `docs/openapi.yaml`.
 
 ---
@@ -141,6 +141,7 @@ La fuente del contrato es [`docs/openapi.yaml`](docs/openapi.yaml).
 | Usuarios | `GET /api/usuarios`, `GET /api/usuarios/roles`, `POST /api/usuarios`, `PUT /api/usuarios/{id}`, `PATCH /api/usuarios/{id}/estado`, `PATCH /api/usuarios/{id}/password`, `DELETE /api/usuarios/{id}` | Administrador |
 | Pedidos | `GET /api/pedidos`, `POST /api/pedidos`, `GET /api/pedidos/{id}`, `PATCH /api/pedidos/{id}/estado` | Autenticado / Vendedor / Administrador |
 | Sistema | `GET /api/health` | Público |
+| Contacto | `POST /api/contacto`, `GET /api/contacto` | Público / Administrador |
 
 Códigos de estado usados: `200/201` éxito, `400` validación, `401` sin sesión
 válida, `403` sin permisos, `404` recurso inexistente, `409` conflicto de
