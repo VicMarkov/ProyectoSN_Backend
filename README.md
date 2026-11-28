@@ -291,8 +291,7 @@ Las evidencias de despliegue se guardan en `docs/evidencias/`:
 
 ---
 
-## 13. Manual e integracion
+## 13. Entregables EP3
 
-- Manual de usuario: `docs/manual-usuario.md`
-- Documento de integracion: `docs/integracion.md`
-- Capturas manuales: `capturas/Screenshot_1.png` a `capturas/Screenshot_16.png`
+- Manual de usuario y documento de integracion: carpeta `entregables/`.
+- Capturas manuales: `capturas/Screenshot_1.png` a `capturas/Screenshot_29.png`.
