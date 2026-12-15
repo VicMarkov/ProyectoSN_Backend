@@ -1,25 +1,23 @@
-﻿openapi: 3.0.3
+openapi: 3.0.3
 info:
   title: Sonido Vivo API
   version: 1.0.0
   description: |
     API REST del proyecto semestral Sonido Vivo (DSY1104).
 
-    Operaciones marcadas con `x-estado: implementado` estÃ¡n construidas y
+    Operaciones marcadas con `x-estado: implementado` están construidas y
     probadas; las marcadas con `x-estado: pendiente` son contratos propuestos
-    de fases siguientes (carrito, pedidos, administraciÃ³n y contacto).
+    de fases siguientes; actualmente solo el carrito de compras del backend queda pendiente.
   contact:
     name: Vicente Markov
 servers:
-  - url: http://localhost:3000
-    description: Desarrollo local
-  - url: http://52.205.148.200
-    description: Despliegue EC2
+  - url: /
+    description: Servidor actual (local o despliegue)
 tags:
   - name: auth
-    description: Registro e inicio de sesiÃ³n con JWT
+    description: Registro e inicio de sesión con JWT
   - name: productos
-    description: CatÃ¡logo de productos y categorÃ­as
+    description: Catálogo de productos y categorías
   - name: stock
     description: Ajuste de stock (vendedor / administrador)
   - name: sistema
@@ -27,11 +25,11 @@ tags:
   - name: carrito
     description: Pendiente - carrito de compras
   - name: pedidos
-    description: Pendiente - pedidos y sus estados
+    description: Pedidos, estados e historial
   - name: contacto
-    description: Pendiente - mensajes de contacto
+    description: Mensajes de contacto
   - name: usuarios
-    description: Pendiente - administraciÃ³n de usuarios
+    description: Administración de usuarios
 
 paths:
   /api/auth/register:
@@ -46,7 +44,7 @@ paths:
             schema:
               $ref: '#/components/schemas/RegistroEntrada'
             example:
-              nombre: 'MarÃ­a PÃ©rez'
+              nombre: 'María Pérez'
               email: 'maria@ejemplo.cl'
               password: 'clave12345'
               telefono: '+56 9 4444 4444'
@@ -63,7 +61,7 @@ paths:
                   usuario:
                     $ref: '#/components/schemas/Usuario'
         '400':
-          description: Datos invÃ¡lidos (validaciÃ³n del servidor)
+          description: Datos inválidos (validación del servidor)
           content:
             application/json:
               schema:
@@ -84,10 +82,10 @@ paths:
   /api/auth/login:
     post:
       tags: [auth]
-      summary: Iniciar sesiÃ³n y obtener un token JWT
+      summary: Iniciar sesión y obtener un token JWT
       description: |
-        El mensaje de error es idÃ©ntico cuando el correo no existe o la
-        contraseÃ±a no coincide, para no revelar cuentas registradas.
+        El mensaje de error es idéntico cuando el correo no existe o la
+        contraseña no coincide, para no revelar cuentas registradas.
       x-estado: implementado
       requestBody:
         required: true
@@ -106,7 +104,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Token'
         '400':
-          description: Cuerpo invÃ¡lido
+          description: Cuerpo inválido
           content:
             application/json:
               schema:
@@ -127,7 +125,7 @@ paths:
   /api/auth/me:
     get:
       tags: [auth]
-      summary: Consultar el usuario de la sesiÃ³n actual
+      summary: Consultar el usuario de la sesión actual
       x-estado: implementado
       security:
         - bearerAuth: []
@@ -151,7 +149,7 @@ paths:
                   activo: true
                   fechaCreacion: '2026-11-12T00:00:00.000Z'
         '401':
-          description: Token ausente, invÃ¡lido, expirado, con emisor/destinatario incorrectos o algoritmo no permitido
+          description: Token ausente, inválido, expirado, con emisor/destinatario incorrectos o algoritmo no permitido
           content:
             application/json:
               schema:
@@ -197,17 +195,17 @@ paths:
   /api/productos:
     get:
       tags: [productos]
-      summary: Listar productos del catÃ¡logo (con filtro y paginaciÃ³n)
+      summary: Listar productos del catálogo (con filtro y paginación)
       x-estado: implementado
       parameters:
         - name: categoria
           in: query
           schema:
             type: string
-          example: BaterÃ­as
+          example: Baterías
         - name: q
           in: query
-          description: BÃºsqueda por nombre, modelo o SKU
+          description: Búsqueda por nombre, modelo o SKU
           schema:
             type: string
           example: Yamaha
@@ -235,13 +233,13 @@ paths:
                 productos:
                   - id: 5
                     sku: GA001
-                    nombre: Guitarra AcÃºstica Folk
+                    nombre: Guitarra Acústica Folk
                     modelo: F310
-                    descripcion: Tapa de abeto sÃ³lido, cuerpo de caoba, mÃ¡stil de nato y sonido equilibrado.
+                    descripcion: Tapa de abeto sólido, cuerpo de caoba, mástil de nato y sonido equilibrado.
                     precio: 129990
                     stock: 6
                     stockMinimo: 3
-                    categoria: Guitarras AcÃºsticas
+                    categoria: Guitarras Acústicas
                     marca: Yamaha
                     activo: true
                 paginacion:
@@ -250,7 +248,7 @@ paths:
                   total: 51
                   paginas: 6
         '400':
-          description: ParÃ¡metros invÃ¡lidos
+          description: Parámetros inválidos
           content:
             application/json:
               schema:
@@ -259,11 +257,11 @@ paths:
   /api/productos/categorias:
     get:
       tags: [productos]
-      summary: Listar categorÃ­as activas con su cantidad de productos
+      summary: Listar categorías activas con su cantidad de productos
       x-estado: implementado
       responses:
         '200':
-          description: CategorÃ­as del catÃ¡logo
+          description: Categorías del catálogo
           content:
             application/json:
               schema:
@@ -323,7 +321,7 @@ paths:
                   producto:
                     $ref: '#/components/schemas/Producto'
         '400':
-          description: Identificador invÃ¡lido
+          description: Identificador inválido
           content:
             application/json:
               schema:
@@ -343,7 +341,7 @@ paths:
         Flujo de negocio: `ENTRADA` suma unidades, `SALIDA` las descuenta y
         `AJUSTE` fija el valor. Una salida mayor que el stock disponible
         responde 409. Cada cambio queda registrado en `movimiento_stock`
-        con el usuario que lo realizÃ³ (auditorÃ­a).
+        con el usuario que lo realizó (auditoría).
       x-estado: implementado
       security:
         - bearerAuth: []
@@ -367,13 +365,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/ResultadoStock'
         '400':
-          description: Datos invÃ¡lidos
+          description: Datos inválidos
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorValidacion'
         '401':
-          description: Token ausente, invÃ¡lido o expirado
+          description: Token ausente, inválido o expirado
           content:
             application/json:
               schema:
@@ -1178,14 +1176,14 @@ components:
       properties:
         error:
           type: string
-          example: Mensaje genÃ©rico del error
+          example: Mensaje genérico del error
 
     ErrorValidacion:
       type: object
       properties:
         error:
           type: string
-          example: Los datos enviados no son vÃ¡lidos.
+          example: Los datos enviados no son válidos.
         errores:
           type: array
           items:
@@ -1270,7 +1268,7 @@ components:
 
     Producto:
       type: object
-      description: CatÃ¡logo devuelto por la API; el id lo genera la base de datos y solo el servidor modifica stock y precios
+      description: Catálogo devuelto por la API; el id lo genera la base de datos y solo el servidor modifica stock y precios
       properties:
         id:
           type: integer
@@ -1377,7 +1375,7 @@ components:
           $ref: '#/components/schemas/Producto'
         movimiento:
           type: object
-          description: Fila generada por el servidor en movimiento_stock (auditorÃ­a)
+          description: Fila generada por el servidor en movimiento_stock (auditoría)
           properties:
             id:
               type: integer
