@@ -1,13 +1,13 @@
-openapi: 3.0.3
+﻿openapi: 3.0.3
 info:
   title: Sonido Vivo API
   version: 1.0.0
   description: |
     API REST del proyecto semestral Sonido Vivo (DSY1104).
 
-    Operaciones marcadas con `x-estado: implementado` están construidas y
+    Operaciones marcadas con `x-estado: implementado` estÃ¡n construidas y
     probadas; las marcadas con `x-estado: pendiente` son contratos propuestos
-    de fases siguientes (carrito, pedidos, administración y contacto).
+    de fases siguientes (carrito, pedidos, administraciÃ³n y contacto).
   contact:
     name: Vicente Markov
 servers:
@@ -17,9 +17,9 @@ servers:
     description: Despliegue EC2
 tags:
   - name: auth
-    description: Registro e inicio de sesión con JWT
+    description: Registro e inicio de sesiÃ³n con JWT
   - name: productos
-    description: Catálogo de productos y categorías
+    description: CatÃ¡logo de productos y categorÃ­as
   - name: stock
     description: Ajuste de stock (vendedor / administrador)
   - name: sistema
@@ -31,7 +31,7 @@ tags:
   - name: contacto
     description: Pendiente - mensajes de contacto
   - name: usuarios
-    description: Pendiente - administración de usuarios
+    description: Pendiente - administraciÃ³n de usuarios
 
 paths:
   /api/auth/register:
@@ -46,7 +46,7 @@ paths:
             schema:
               $ref: '#/components/schemas/RegistroEntrada'
             example:
-              nombre: 'María Pérez'
+              nombre: 'MarÃ­a PÃ©rez'
               email: 'maria@ejemplo.cl'
               password: 'clave12345'
               telefono: '+56 9 4444 4444'
@@ -63,7 +63,7 @@ paths:
                   usuario:
                     $ref: '#/components/schemas/Usuario'
         '400':
-          description: Datos inválidos (validación del servidor)
+          description: Datos invÃ¡lidos (validaciÃ³n del servidor)
           content:
             application/json:
               schema:
@@ -84,10 +84,10 @@ paths:
   /api/auth/login:
     post:
       tags: [auth]
-      summary: Iniciar sesión y obtener un token JWT
+      summary: Iniciar sesiÃ³n y obtener un token JWT
       description: |
-        El mensaje de error es idéntico cuando el correo no existe o la
-        contraseña no coincide, para no revelar cuentas registradas.
+        El mensaje de error es idÃ©ntico cuando el correo no existe o la
+        contraseÃ±a no coincide, para no revelar cuentas registradas.
       x-estado: implementado
       requestBody:
         required: true
@@ -106,7 +106,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Token'
         '400':
-          description: Cuerpo inválido
+          description: Cuerpo invÃ¡lido
           content:
             application/json:
               schema:
@@ -127,7 +127,7 @@ paths:
   /api/auth/me:
     get:
       tags: [auth]
-      summary: Consultar el usuario de la sesión actual
+      summary: Consultar el usuario de la sesiÃ³n actual
       x-estado: implementado
       security:
         - bearerAuth: []
@@ -151,26 +151,63 @@ paths:
                   activo: true
                   fechaCreacion: '2026-11-12T00:00:00.000Z'
         '401':
-          description: Token ausente, inválido, expirado, con emisor/destinatario incorrectos o algoritmo no permitido
+          description: Token ausente, invÃ¡lido, expirado, con emisor/destinatario incorrectos o algoritmo no permitido
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
 
+    put:
+      tags: [auth]
+      summary: Actualizar el perfil del usuario autenticado
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nombre, email]
+              properties:
+                nombre:
+                  type: string
+                  minLength: 2
+                  maxLength: 80
+                email:
+                  type: string
+                  format: email
+                telefono:
+                  type: string
+                  maxLength: 20
+                  nullable: true
+      responses:
+        '200':
+          description: Perfil actualizado; devuelve usuario y token renovado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Token'
+        '400':
+          description: Datos inválidos
+        '401':
+          description: Token ausente, inválido o expirado
+        '409':
+          description: Correo ya registrado
   /api/productos:
     get:
       tags: [productos]
-      summary: Listar productos del catálogo (con filtro y paginación)
+      summary: Listar productos del catÃ¡logo (con filtro y paginaciÃ³n)
       x-estado: implementado
       parameters:
         - name: categoria
           in: query
           schema:
             type: string
-          example: Baterías
+          example: BaterÃ­as
         - name: q
           in: query
-          description: Búsqueda por nombre, modelo o SKU
+          description: BÃºsqueda por nombre, modelo o SKU
           schema:
             type: string
           example: Yamaha
@@ -198,13 +235,13 @@ paths:
                 productos:
                   - id: 5
                     sku: GA001
-                    nombre: Guitarra Acústica Folk
+                    nombre: Guitarra AcÃºstica Folk
                     modelo: F310
-                    descripcion: Tapa de abeto sólido, cuerpo de caoba, mástil de nato y sonido equilibrado.
+                    descripcion: Tapa de abeto sÃ³lido, cuerpo de caoba, mÃ¡stil de nato y sonido equilibrado.
                     precio: 129990
                     stock: 6
                     stockMinimo: 3
-                    categoria: Guitarras Acústicas
+                    categoria: Guitarras AcÃºsticas
                     marca: Yamaha
                     activo: true
                 paginacion:
@@ -213,7 +250,7 @@ paths:
                   total: 51
                   paginas: 6
         '400':
-          description: Parámetros inválidos
+          description: ParÃ¡metros invÃ¡lidos
           content:
             application/json:
               schema:
@@ -222,11 +259,11 @@ paths:
   /api/productos/categorias:
     get:
       tags: [productos]
-      summary: Listar categorías activas con su cantidad de productos
+      summary: Listar categorÃ­as activas con su cantidad de productos
       x-estado: implementado
       responses:
         '200':
-          description: Categorías del catálogo
+          description: CategorÃ­as del catÃ¡logo
           content:
             application/json:
               schema:
@@ -236,6 +273,37 @@ paths:
                     type: array
                     items:
                       $ref: '#/components/schemas/Categoria'
+    post:
+      tags: [productos]
+      summary: Crear una categoría
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaEntrada'
+      responses:
+        '201':
+          description: Categoría creada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mensaje:
+                    type: string
+                  categoria:
+                    $ref: '#/components/schemas/Categoria'
+        '400':
+          description: Datos inválidos
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
+        '409':
+          description: Nombre de categoría duplicado
 
   /api/productos/{id}:
     get:
@@ -255,7 +323,7 @@ paths:
                   producto:
                     $ref: '#/components/schemas/Producto'
         '400':
-          description: Identificador inválido
+          description: Identificador invÃ¡lido
           content:
             application/json:
               schema:
@@ -275,7 +343,7 @@ paths:
         Flujo de negocio: `ENTRADA` suma unidades, `SALIDA` las descuenta y
         `AJUSTE` fija el valor. Una salida mayor que el stock disponible
         responde 409. Cada cambio queda registrado en `movimiento_stock`
-        con el usuario que lo realizó (auditoría).
+        con el usuario que lo realizÃ³ (auditorÃ­a).
       x-estado: implementado
       security:
         - bearerAuth: []
@@ -299,13 +367,13 @@ paths:
               schema:
                 $ref: '#/components/schemas/ResultadoStock'
         '400':
-          description: Datos inválidos
+          description: Datos invÃ¡lidos
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorValidacion'
         '401':
-          description: Token ausente, inválido o expirado
+          description: Token ausente, invÃ¡lido o expirado
           content:
             application/json:
               schema:
@@ -813,6 +881,271 @@ paths:
           description: Consultas registradas
         '403':
           description: Sin permisos
+  /api/auth/me/password:
+    patch:
+      tags: [auth]
+      summary: Cambiar la contraseña del usuario autenticado
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [passwordActual, passwordNueva]
+              properties:
+                passwordActual:
+                  type: string
+                  format: password
+                passwordNueva:
+                  type: string
+                  format: password
+                  minLength: 8
+                  maxLength: 72
+      responses:
+        '200':
+          description: Contraseña actualizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '400':
+          description: Contraseña actual incorrecta o datos inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorValidacion'
+        '401':
+          description: Token ausente, inválido o expirado
+
+  /api/productos/destacados:
+    get:
+      tags: [productos]
+      summary: Listar productos destacados activos
+      parameters:
+        - in: query
+          name: limite
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
+            default: 6
+      responses:
+        '200':
+          description: Productos destacados
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListaProductos'
+
+  /api/productos/criticos:
+    get:
+      tags: [productos, stock]
+      summary: Listar productos con stock igual o bajo el mínimo
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: limite
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 50
+      responses:
+        '200':
+          description: Productos críticos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListaProductos'
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Rol sin permiso
+
+  /api/productos/categorias/admin:
+    get:
+      tags: [productos]
+      summary: Listar todas las categorías, incluidas las inactivas
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Categorías
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  categorias:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Categoria'
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
+
+  /api/productos/categorias/{id}:
+    get:
+      tags: [productos]
+      summary: Obtener una categoría
+      parameters:
+        - $ref: '#/components/parameters/IdCategoria'
+      responses:
+        '200':
+          description: Categoría
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  categoria:
+                    $ref: '#/components/schemas/Categoria'
+        '404':
+          description: Categoría no encontrada
+    put:
+      tags: [productos]
+      summary: Actualizar una categoría
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdCategoria'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoriaEntrada'
+      responses:
+        '200':
+          description: Categoría actualizada
+        '400':
+          description: Datos inválidos
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
+        '404':
+          description: Categoría no encontrada
+        '409':
+          description: Nombre duplicado
+    delete:
+      tags: [productos]
+      summary: Desactivar una categoría
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdCategoria'
+      responses:
+        '200':
+          description: Categoría desactivada
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
+        '404':
+          description: Categoría no encontrada
+        '409':
+          description: La categoría tiene productos activos
+
+  /api/productos/categorias/{id}/estado:
+    patch:
+      tags: [productos]
+      summary: Activar o desactivar una categoría
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdCategoria'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [activo]
+              properties:
+                activo:
+                  type: boolean
+      responses:
+        '200':
+          description: Estado actualizado
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
+        '404':
+          description: Categoría no encontrada
+        '409':
+          description: La categoría tiene productos activos
+
+  /api/reportes/resumen:
+    get:
+      tags: [sistema]
+      summary: Resumen general para el panel administrador
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Resumen
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  resumen:
+                    type: object
+                    properties:
+                      ventasTotales:
+                        type: number
+                      pedidos:
+                        type: integer
+                      clientes:
+                        type: integer
+                      productosActivos:
+                        type: integer
+                      stockCritico:
+                        type: integer
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
+
+  /api/reportes/ventas:
+    get:
+      tags: [sistema]
+      summary: Reporte de ventas por período
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: desde
+          schema:
+            type: string
+            format: date
+        - in: query
+          name: hasta
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Reporte
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  reporte:
+                    type: object
+        '400':
+          description: Rango de fechas inválido
+        '401':
+          description: Token ausente, inválido o expirado
+        '403':
+          description: Solo Administrador
 components:
   securitySchemes:
     bearerAuth:
@@ -831,6 +1164,13 @@ components:
       schema:
         type: integer
         minimum: 1
+    IdCategoria:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
 
   schemas:
     Error:
@@ -838,14 +1178,14 @@ components:
       properties:
         error:
           type: string
-          example: Mensaje genérico del error
+          example: Mensaje genÃ©rico del error
 
     ErrorValidacion:
       type: object
       properties:
         error:
           type: string
-          example: Los datos enviados no son válidos.
+          example: Los datos enviados no son vÃ¡lidos.
         errores:
           type: array
           items:
@@ -930,7 +1270,7 @@ components:
 
     Producto:
       type: object
-      description: Catálogo devuelto por la API; el id lo genera la base de datos y solo el servidor modifica stock y precios
+      description: CatÃ¡logo devuelto por la API; el id lo genera la base de datos y solo el servidor modifica stock y precios
       properties:
         id:
           type: integer
@@ -962,6 +1302,9 @@ components:
         activo:
           type: boolean
           readOnly: true
+        destacado:
+          type: boolean
+          description: Producto visible en la sección de destacados de la portada
 
     ListaProductos:
       type: object
@@ -992,9 +1335,24 @@ components:
         descripcion:
           type: string
           nullable: true
+        activo:
+          type: boolean
         productos:
           type: integer
           description: Cantidad de productos activos en la categoría
+
+    CategoriaEntrada:
+      type: object
+      required: [nombre]
+      properties:
+        nombre:
+          type: string
+          minLength: 2
+          maxLength: 60
+        descripcion:
+          type: string
+          maxLength: 200
+          nullable: true
 
     AjusteStock:
       type: object
@@ -1019,7 +1377,7 @@ components:
           $ref: '#/components/schemas/Producto'
         movimiento:
           type: object
-          description: Fila generada por el servidor en movimiento_stock (auditoría)
+          description: Fila generada por el servidor en movimiento_stock (auditorÃ­a)
           properties:
             id:
               type: integer
@@ -1035,3 +1393,5 @@ components:
               type: string
               format: date-time
               readOnly: true
+
+

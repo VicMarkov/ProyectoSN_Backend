@@ -22,6 +22,16 @@ export const listarProductosAdmin = async (filtros) => {
   return { productos: productos.map(publicarProducto), paginacion: paginacion(filtros, total) };
 };
 
+export const listarDestacados = async (limite = 6) => {
+  const productos = await productosRepo.listarDestacados(limite);
+  return { productos: productos.map(publicarProducto) };
+};
+
+export const listarCriticos = async (limite = 50) => {
+  const productos = await productosRepo.listarCriticos(limite);
+  return { productos: productos.map(publicarProducto) };
+};
+
 export const obtenerProducto = async (id) => {
   const producto = await productosRepo.buscarPorId(id);
   if (!producto) throw new ErrorDeNegocio(404, 'Producto no encontrado.');

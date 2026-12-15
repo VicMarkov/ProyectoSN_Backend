@@ -22,6 +22,16 @@ export const listarAdmin = async (req, res) => {
   res.json(resultado);
 };
 
+export const listarDestacados = async (req, res) => {
+  const resultado = await productosService.listarDestacados(Number(req.query.limite) || 6);
+  res.json(resultado);
+};
+
+export const listarCriticos = async (req, res) => {
+  const resultado = await productosService.listarCriticos(Number(req.query.limite) || 50);
+  res.json(resultado);
+};
+
 export const obtener = async (req, res) => {
   const producto = await productosService.obtenerProducto(Number(req.params.id));
   res.json({ producto });

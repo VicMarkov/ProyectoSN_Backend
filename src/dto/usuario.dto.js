@@ -25,6 +25,21 @@ export function toPasswordUsuarioRequest(body) {
   return { password: body?.password };
 }
 
+export function toActualizarPerfilRequest(body) {
+  return {
+    nombre: String(body?.nombre ?? '').trim(),
+    email: String(body?.email ?? '').trim(),
+    telefono: body?.telefono ? String(body.telefono).trim() : null,
+  };
+}
+
+export function toCambiarPasswordRequest(body) {
+  return {
+    passwordActual: body?.passwordActual,
+    passwordNueva: body?.passwordNueva,
+  };
+}
+
 export function toUsuarioResponse(usuario) {
   if (!usuario) return null;
   return {

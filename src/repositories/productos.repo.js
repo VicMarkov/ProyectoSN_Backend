@@ -1,7 +1,7 @@
 import { query } from '../config/db.js';
 
 const columnas = `p.id_producto, p.sku, p.nombre, p.modelo, p.descripcion, p.precio,
-       p.stock, p.stock_minimo, p.activo, p.id_categoria, p.id_marca,
+       p.stock, p.stock_minimo, p.activo, p.destacado, p.id_categoria, p.id_marca,
        p.fecha_creacion, p.fecha_actualizacion, c.nombre AS categoria, m.nombre AS marca`;
 
 const from = `FROM producto p
@@ -71,6 +71,30 @@ export const listarAdmin = async ({ categoria, q, activo, pagina, limite }) => {
   return { productos: rows, total: total.rows[0].total };
 };
 
+export const listarDestacados = async (limite) => {
+  const { rows } = await query(
+    `SELECT ${columnas}
+       ${from}
+      WHERE p.activo = TRUE AND p.destacado = TRUE
+      ORDER BY p.id_producto
+      LIMIT $1`,
+    [limite]
+  );
+  return rows;
+};
+
+export const listarCriticos = async (limite) => {
+  const { rows } = await query(
+    `SELECT ${columnas}
+       ${from}
+      WHERE p.activo = TRUE AND p.stock <= p.stock_minimo
+      ORDER BY (p.stock_minimo - p.stock) DESC, p.nombre
+      LIMIT $1`,
+    [limite]
+  );
+  return rows;
+};
+
 export const buscarPorId = async (id) => {
   const { rows } = await query(`SELECT ${columnas} ${from} WHERE p.id_producto = $1`, [id]);
   return rows[0] || null;
@@ -127,8 +151,9 @@ export const buscarMarcaPorId = async (id) => {
 export const crear = async (datos) => {
   const { rows } = await query(
     `INSERT INTO producto
-        (sku, nombre, modelo, descripcion, precio, stock, stock_minimo, id_categoria, id_marca)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        (sku, nombre, modelo, descripcion, precio, stock, stock_minimo,
+         id_categoria, id_marca, destacado)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
      RETURNING id_producto`,
     [
       datos.sku,
@@ -140,6 +165,7 @@ export const crear = async (datos) => {
       datos.stockMinimo,
       datos.idCategoria,
       datos.idMarca,
+      Boolean(datos.destacado),
     ]
   );
   return rows[0].id_producto;
@@ -150,7 +176,7 @@ export const actualizar = async (id, datos) => {
     `UPDATE producto
         SET sku = $2, nombre = $3, modelo = $4, descripcion = $5, precio = $6,
             stock = $7, stock_minimo = $8, id_categoria = $9, id_marca = $10,
-            fecha_actualizacion = now()
+            destacado = $11, fecha_actualizacion = now()
       WHERE id_producto = $1
       RETURNING id_producto`,
     [
@@ -164,6 +190,7 @@ export const actualizar = async (id, datos) => {
       datos.stockMinimo,
       datos.idCategoria,
       datos.idMarca,
+      Boolean(datos.destacado),
     ]
   );
   return rows[0] || null;
@@ -182,7 +209,7 @@ export const actualizarConCliente = async (client, id, datos) => {
     `UPDATE producto
         SET sku = $2, nombre = $3, modelo = $4, descripcion = $5, precio = $6,
             stock = $7, stock_minimo = $8, id_categoria = $9, id_marca = $10,
-            fecha_actualizacion = now()
+            destacado = $11, fecha_actualizacion = now()
       WHERE id_producto = $1
       RETURNING id_producto`,
     [
@@ -196,6 +223,7 @@ export const actualizarConCliente = async (client, id, datos) => {
       datos.stockMinimo,
       datos.idCategoria,
       datos.idMarca,
+      Boolean(datos.destacado),
     ]
   );
   return rows[0] || null;

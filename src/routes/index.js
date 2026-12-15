@@ -5,6 +5,7 @@ import productosRoutes from './productos.routes.js';
 import usuariosRoutes from './usuarios.routes.js';
 import pedidosRoutes from './pedidos.routes.js';
 import contactoRoutes from './contacto.routes.js';
+import reportesRoutes from './reportes.routes.js';
 
 const router = Router();
 
@@ -32,6 +33,7 @@ router.use('/productos', productosRoutes);
 router.use('/usuarios', usuariosRoutes);
 router.use('/pedidos', pedidosRoutes);
 router.use('/contacto', contactoRoutes);
+router.use('/reportes', reportesRoutes);
 
 router.use((req, res) => {
   res.status(404).json({ error: 'La ruta solicitada no existe.' });

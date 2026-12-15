@@ -65,7 +65,11 @@ const camposProducto = [
     .withMessage('La categoría debe ser un identificador válido.'),
   body('idMarca')
     .isInt({ min: 1 })
-    .withMessage('La marca debe ser un identificador válido.'),
+    .withMessage('La marca debe ser un identificador vǭlido.'),
+  body('destacado')
+    .optional()
+    .isBoolean()
+    .withMessage('destacado debe ser true o false.'),
 ];
 
 export const validarCrearProducto = camposProducto;

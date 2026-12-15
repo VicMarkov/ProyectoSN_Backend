@@ -10,6 +10,7 @@ export const listar = async (req, res) => {
   const resultado = await pedidosService.listarPedidos({
     usuario: req.usuario,
     estado: req.query.estado || null,
+    idUsuario: req.query.idUsuario || null,
     pagina: Number(req.query.pagina) || 1,
     limite: Number(req.query.limite) || 20,
   });

@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import * as productosController from '../controllers/productos.controller.js';
+import categoriasRoutes from './categorias.routes.js';
 import { requireAuth, requireRole } from '../middleware/auth.middleware.js';
 import { verificarValidaciones } from '../middleware/validacion.middleware.js';
 import {
@@ -15,12 +16,19 @@ import {
 const router = Router();
 
 router.get('/', validarListaProductos, verificarValidaciones, productosController.listar);
-router.get('/categorias', productosController.listarCategorias);
+router.use('/categorias', categoriasRoutes);
 router.get('/marcas', productosController.listarMarcas);
+router.get('/destacados', productosController.listarDestacados);
+router.get(
+  '/criticos',
+  requireAuth,
+  requireRole('Administrador', 'Vendedor'),
+  productosController.listarCriticos
+);
 router.get(
   '/admin',
   requireAuth,
-  requireRole('Administrador'),
+  requireRole('Administrador', 'Vendedor'),
   validarListaProductosAdmin,
   verificarValidaciones,
   productosController.listarAdmin

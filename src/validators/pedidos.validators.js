@@ -45,6 +45,10 @@ export const validarListaPedidos = [
     .isInt({ min: 1, max: 100 })
     .withMessage('limite debe estar entre 1 y 100.'),
   query('estado').optional().isIn(ESTADOS).withMessage('El estado indicado no es válido.'),
+  query('idUsuario')
+    .optional()
+    .isInt({ min: 1 })
+    .withMessage('idUsuario debe ser un entero mayor a 0.'),
 ];
 
 export const validarIdPedido = [

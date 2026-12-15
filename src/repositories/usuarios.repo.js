@@ -22,6 +22,18 @@ export const buscarPorId = async (id) => {
   return rows[0] || null;
 };
 
+export const buscarPorIdConPassword = async (id) => {
+  const { rows } = await query(
+    `SELECT u.id_usuario, u.nombre, u.email, u.password_hash, u.telefono,
+            u.activo, u.fecha_creacion, r.nombre AS rol
+       FROM usuario u
+       JOIN rol r ON r.id_rol = u.id_rol
+      WHERE u.id_usuario = $1`,
+    [id]
+  );
+  return rows[0] || null;
+};
+
 export const listar = async ({ q, rol, activo, pagina, limite }) => {
   const condiciones = [];
   const parametros = [];
@@ -80,6 +92,17 @@ export const actualizar = async (id, { nombre, email, telefono, idRol }) => {
       WHERE id_usuario = $1
       RETURNING id_usuario, nombre, email, telefono, activo, fecha_creacion`,
     [id, nombre, email, telefono || null, idRol]
+  );
+  return rows[0] || null;
+};
+
+export const actualizarPerfil = async (id, { nombre, email, telefono }) => {
+  const { rows } = await query(
+    `UPDATE usuario
+        SET nombre = $2, email = $3, telefono = $4
+      WHERE id_usuario = $1
+      RETURNING id_usuario, nombre, email, telefono, activo, fecha_creacion`,
+    [id, nombre, email, telefono || null]
   );
   return rows[0] || null;
 };

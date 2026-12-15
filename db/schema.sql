@@ -48,6 +48,7 @@ CREATE TABLE producto (
     id_categoria      INT           NOT NULL REFERENCES categoria (id_categoria),
     id_marca          INT           NOT NULL REFERENCES marca (id_marca),
     activo            BOOLEAN       NOT NULL DEFAULT TRUE,
+    destacado         BOOLEAN       NOT NULL DEFAULT FALSE,
     fecha_creacion    TIMESTAMP     NOT NULL DEFAULT now(),
     fecha_actualizacion TIMESTAMP   NOT NULL DEFAULT now()
 );
@@ -73,6 +74,7 @@ CREATE TABLE carrito_detalle (
 CREATE TABLE pedido (
     id_pedido          SERIAL PRIMARY KEY,
     numero_pedido      VARCHAR(20) NOT NULL UNIQUE,
+    codigo_seguimiento VARCHAR(30) UNIQUE,
     id_usuario         INT NOT NULL REFERENCES usuario (id_usuario),
     fecha_creacion     TIMESTAMP NOT NULL DEFAULT now(),
     estado             VARCHAR(20) NOT NULL DEFAULT 'EN_PREPARACION'

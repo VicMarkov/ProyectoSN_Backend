@@ -10,6 +10,7 @@
     "db:start": "node scripts/db.mjs",
     "db:check": "node scripts/db-check.mjs",
     "db:setup": "node scripts/db-setup.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
     "db:reset": "node scripts/reset.mjs",
     "pruebas:api": "node scripts/smoke.mjs"
   },

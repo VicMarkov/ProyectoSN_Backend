@@ -122,3 +122,8 @@ FROM producto_seed p
 JOIN categoria c ON c.nombre = p.categoria
 JOIN marca m ON m.nombre = p.marca
 ORDER BY p.sku;
+
+-- Productos destacados para la portada (RF del EFT: ofertas o destacados).
+UPDATE producto
+   SET destacado = TRUE
+ WHERE sku IN ('GA004', 'GE001', 'AM002', 'ES003');

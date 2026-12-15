@@ -1,12 +1,18 @@
 import { query } from '../config/db.js';
 
-const columnasPedido = `p.id_pedido, p.numero_pedido, p.id_usuario, p.fecha_creacion,
-       p.estado, p.tipo_entrega, p.nombre_contacto, p.email_contacto,
-       p.telefono_contacto, p.direccion_despacho, p.subtotal, p.costo_envio,
-       p.total, p.fecha_actualizacion, u.nombre AS cliente, u.email AS cliente_email`;
+const columnasPedido = `p.id_pedido, p.numero_pedido, p.codigo_seguimiento,
+       p.id_usuario, p.fecha_creacion, p.estado, p.tipo_entrega,
+       p.nombre_contacto, p.email_contacto, p.telefono_contacto,
+       p.direccion_despacho, p.subtotal, p.costo_envio, p.total,
+       p.fecha_actualizacion, u.nombre AS cliente, u.email AS cliente_email`;
 
 export const existeNumeroPedido = async (numero) => {
   const { rows } = await query('SELECT 1 FROM pedido WHERE numero_pedido = $1', [numero]);
+  return rows.length > 0;
+};
+
+export const existeCodigoSeguimiento = async (codigo) => {
+  const { rows } = await query('SELECT 1 FROM pedido WHERE codigo_seguimiento = $1', [codigo]);
   return rows.length > 0;
 };
 
@@ -148,6 +154,17 @@ export const actualizarEstado = async (client, id, estado) => {
       WHERE id_pedido = $1
       RETURNING id_pedido, estado, fecha_actualizacion`,
     [id, estado]
+  );
+  return rows[0] || null;
+};
+
+export const actualizarCodigoSeguimiento = async (client, id, codigo) => {
+  const { rows } = await client.query(
+    `UPDATE pedido
+        SET codigo_seguimiento = $2, fecha_actualizacion = now()
+      WHERE id_pedido = $1
+      RETURNING id_pedido, codigo_seguimiento`,
+    [id, codigo]
   );
   return rows[0] || null;
 };

@@ -27,6 +27,14 @@ const generarNumeroPedido = async () => {
   throw new ErrorDeNegocio(500, 'No fue posible generar el número del pedido.');
 };
 
+const generarCodigoSeguimiento = async () => {
+  for (let intento = 0; intento < 12; intento += 1) {
+    const codigo = `SVX-${Date.now().toString().slice(-8)}${randomInt(10, 100)}`;
+    if (!(await pedidosRepo.existeCodigoSeguimiento(codigo))) return codigo;
+  }
+  throw new ErrorDeNegocio(500, 'No fue posible generar el codigo de seguimiento.');
+};
+
 const normalizarItems = (items) => {
   const acumulado = new Map();
   for (const item of items) {
@@ -147,10 +155,11 @@ export const crearPedido = async (datos, usuario) => {
   return obtenerPedido(idPedido, usuario);
 };
 
-export const listarPedidos = async ({ usuario, estado, pagina, limite }) => {
-  const idUsuario = usuario.rol === 'Cliente' ? usuario.id : null;
+export const listarPedidos = async ({ usuario, estado, idUsuario, pagina, limite }) => {
+  const filtroUsuario =
+    usuario.rol === 'Cliente' ? usuario.id : idUsuario ? Number(idUsuario) : null;
   const { pedidos, total } = await pedidosRepo.listar({
-    idUsuario,
+    idUsuario: filtroUsuario,
     estado: estado || null,
     pagina,
     limite,
@@ -171,7 +180,7 @@ export const obtenerPedido = async (id, usuario) => {
   if (!pedido) throw new ErrorDeNegocio(404, 'Pedido no encontrado.');
 
   if (usuario.rol === 'Cliente' && Number(pedido.id_usuario) !== Number(usuario.id)) {
-    throw new ErrorDeNegocio(404, 'Pedido no encontrado.');
+    throw new ErrorDeNegocio(403, 'No tienes permisos para consultar este pedido.');
   }
 
   const [detalle, historial] = await Promise.all([
@@ -208,6 +217,16 @@ export const cambiarEstadoPedido = async (id, nuevoEstado, usuario, observacion)
     }
 
     await pedidosRepo.actualizarEstado(cliente, id, nuevoEstado);
+
+    if (
+      nuevoEstado === 'DESPACHADO' &&
+      pedido.tipo_entrega === 'DOMICILIO' &&
+      !pedido.codigo_seguimiento
+    ) {
+      const codigo = await generarCodigoSeguimiento();
+      await pedidosRepo.actualizarCodigoSeguimiento(cliente, id, codigo);
+    }
+
     await pedidosRepo.registrarHistorial(cliente, {
       idPedido: id,
       estadoAnterior: pedido.estado,

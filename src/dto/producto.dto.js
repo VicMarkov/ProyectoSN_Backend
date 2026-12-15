@@ -9,6 +9,7 @@ export function toCrearProductoRequest(body) {
     stockMinimo: Number(body?.stockMinimo),
     idCategoria: Number(body?.idCategoria),
     idMarca: Number(body?.idMarca),
+    destacado: Boolean(body?.destacado),
   };
 }
 
@@ -32,6 +33,7 @@ export function toProductoResponse(producto) {
     categoria: producto.categoria,
     marca: producto.marca,
     activo: producto.activo,
+    destacado: Boolean(producto.destacado),
     fechaCreacion: producto.fecha_creacion,
     fechaActualizacion: producto.fecha_actualizacion,
   };
