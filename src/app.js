@@ -9,6 +9,8 @@ import { manejarError, manejarNoEncontrado } from './middleware/error.middleware
 
 const app = express();
 app.disable('x-powered-by');
+// Detras de nginx (1 proxy) para que express-rate-limit lea bien la IP real.
+app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
 
 app.use(
   cors({
